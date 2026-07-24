@@ -91,6 +91,7 @@ target run_test :.:Run test {
         target(build test)
     }
     dependency {true}
+    dependency { target(test supplement) }
     ask(Would you like to run the test ? [Y|n] , Y)
     assign(answer, ~~)
     if {
