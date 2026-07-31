@@ -146,6 +146,7 @@ target run :.:Run the project </> {
             eq(answer,y)
             eq(answer,Y)
         } then {
+            assign(executable,.${~/~}${executable})
             exec executable (~args~)
         }
     }
