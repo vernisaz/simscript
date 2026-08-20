@@ -54,6 +54,7 @@ target clippy:.:Runs Clippy {
        -Cpanic=abort,
        -o,
        clippy-${bin-name}${ext},
+       dep_crates,
        ${~cwd~}${~/~}${main}.rs
     )
     if {
@@ -126,6 +127,7 @@ target build:.:Build the project {
        --edition, 2024,
        -o,
        ${project}${ext},
+       dep_crates,
        ${~cwd~}${~/~}${main}.rs)
     if {
         neq(~~, 0) then {
