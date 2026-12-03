@@ -26,8 +26,6 @@ if {
 	neq(dep_crates,${dep_crates}) then {
 		array()
 		assign(dep_crates,~~)
-	} else {
-		display(${dep_crates})
 	}
 }
 include(color.7b)
