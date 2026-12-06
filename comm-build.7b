@@ -19,7 +19,7 @@ if {
 	eq(${~os~},windows) then {
 		assign(ext,.exe)
     } else {
-    	assign(ext,)
+    	assign(ext,"")
     }
 }
 if {
@@ -108,6 +108,7 @@ target doc :.:Generate documentation {
 
 target build:.:Build the project {
     dependency{target(crate)}
+    dependency{target(extra dep)}
     dependency {
        anynewer(${~script~},${executable})
     }
