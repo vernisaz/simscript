@@ -19,10 +19,15 @@ if {
 	eq(${~os~},windows) then {
 		assign(ext,.exe)
     } else {
-    	assign(ext,)
+    	assign(ext,"")
     }
 }
-
+if {
+	neq(dep_crates,${dep_crates}) then {
+		array()
+		assign(dep_crates,~~)
+	}
+}
 include(color.7b)
 
 executable=${project}${ext}
@@ -54,6 +59,7 @@ target clippy:.:Runs Clippy {
        -Cpanic=abort,
        -o,
        clippy-${bin-name}${ext},
+       dep_crates,
        ${~cwd~}${~/~}${main}.rs
     )
     if {
@@ -102,6 +108,7 @@ target doc :.:Generate documentation {
 
 target build:.:Build the project {
     dependency{target(crate)}
+    dependency{target(extra dep)}
     dependency {
        anynewer(${~script~},${executable})
     }
@@ -126,6 +133,7 @@ target build:.:Build the project {
        --edition, 2024,
        -o,
        ${project}${ext},
+       dep_crates,
        ${~cwd~}${~/~}${main}.rs)
     if {
         neq(~~, 0) then {
@@ -146,6 +154,7 @@ target run :.:Run the project </> {
             eq(answer,y)
             eq(answer,Y)
         } then {
+            assign(executable,.${~/~}${executable})
             exec executable (~args~)
         }
     }
