@@ -1,5 +1,5 @@
 # common script for building test cases
-
+# add --test in 'test opts' array if needed
 if {
 	eq(${~os~},windows)
 	then {
